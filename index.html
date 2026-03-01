@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08080f">
+    <meta name="description" content="ANURAG GAMING ZONE - Premium games with engaging sound effects">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ANURAG GAMING">
+    <title>ANURAG GAMING ZONE</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <style>
+/* ══ CSS VARIABLES ══ */
+:root {
+    --bg-base:#08080f; --bg-from:#0d1b2a; --bg-to:#1b263b; --bg-mid:#16213e;
+    --accent1:#f5576c; --accent2:#f093fb; --accent3:#4ecdc4;
+    --header-bg:rgba(5,5,12,0.94); --card-bg:rgba(255,255,255,0.05);
+    --card-border:rgba(255,255,255,0.09); --text-primary:#fff;
+    --text-secondary:rgba(255,255,255,0.62); --modal-bg:#0d1b2a;
+    --stat-num:#f5576c; --play-btn:linear-gradient(45deg,#f5576c,#f093fb);
+    --logo-grad:linear-gradient(90deg,#f5576c,#f093fb,#4ecdc4);
+    --particle-color:rgba(245,87,108,0.6); --particle-shadow:rgba(245,87,108,0.3);
+    --glow1:rgba(245,87,108,0.5); --glow2:rgba(240,147,251,0.5);
+    --nav-btn-bg:rgba(245,87,108,0.09); --neon-line:rgba(245,87,108,0.35);
+}
+body[data-theme="lava"]{--bg-base:#060000;--bg-from:#0a0000;--bg-to:#2d0a00;--bg-mid:#1a0500;--accent1:#ff4500;--accent2:#ff8c00;--accent3:#ffd700;--modal-bg:#0a0000;--stat-num:#ff6500;--play-btn:linear-gradient(45deg,#ff4500,#ff8c00);--logo-grad:linear-gradient(90deg,#ff4500,#ff8c00,#ffd700);--particle-color:rgba(255,100,0,.7);--particle-shadow:rgba(255,69,0,.5);--glow1:rgba(255,69,0,.6);--glow2:rgba(255,140,0,.5);--nav-btn-bg:rgba(255,69,0,.1);--neon-line:rgba(255,69,0,.4);}
+body[data-theme="ocean"]{--bg-base:#000810;--bg-from:#001233;--bg-to:#023e8a;--bg-mid:#03045e;--accent1:#00b4d8;--accent2:#48cae4;--accent3:#90e0ef;--modal-bg:#001233;--stat-num:#00b4d8;--play-btn:linear-gradient(45deg,#0077b6,#48cae4);--logo-grad:linear-gradient(90deg,#0077b6,#00b4d8,#90e0ef);--particle-color:rgba(0,180,216,.6);--particle-shadow:rgba(72,202,228,.4);--glow1:rgba(0,180,216,.5);--glow2:rgba(72,202,228,.5);--nav-btn-bg:rgba(0,180,216,.1);--neon-line:rgba(0,180,216,.4);}
+body[data-theme="anime"]{--bg-base:#0d0010;--bg-from:#1a001a;--bg-to:#3d0038;--bg-mid:#2d0030;--accent1:#ff6eb4;--accent2:#ffa6d5;--accent3:#c77dff;--modal-bg:#1a001a;--stat-num:#ff6eb4;--play-btn:linear-gradient(45deg,#ff6eb4,#c77dff);--logo-grad:linear-gradient(90deg,#ff6eb4,#c77dff,#ffa6d5);--particle-color:rgba(255,110,180,.6);--particle-shadow:rgba(199,125,255,.4);--glow1:rgba(255,110,180,.5);--glow2:rgba(199,125,255,.5);--nav-btn-bg:rgba(255,110,180,.1);--neon-line:rgba(255,110,180,.4);}
+body[data-theme="cyberpunk"]{--bg-base:#000008;--bg-from:#000005;--bg-to:#0a001a;--bg-mid:#05000f;--accent1:#00ff41;--accent2:#00d4ff;--accent3:#ff007a;--modal-bg:#000005;--stat-num:#00ff41;--play-btn:linear-gradient(45deg,#00ff41,#00d4ff);--logo-grad:linear-gradient(90deg,#00ff41,#00d4ff,#ff007a);--particle-color:rgba(0,255,65,.5);--particle-shadow:rgba(0,212,255,.4);--glow1:rgba(0,255,65,.5);--glow2:rgba(0,212,255,.5);--nav-btn-bg:rgba(0,255,65,.08);--neon-line:rgba(0,255,65,.45);}
+body[data-theme="sunset"]{--bg-base:#060000;--bg-from:#1a0000;--bg-to:#3a0050;--bg-mid:#2a0030;--accent1:#ff6b00;--accent2:#ff9f1c;--accent3:#ffbf69;--modal-bg:#1a0000;--stat-num:#ff9f1c;--play-btn:linear-gradient(45deg,#ff6b00,#ff9f1c);--logo-grad:linear-gradient(90deg,#ff6b00,#ff9f1c,#ffbf69);--particle-color:rgba(255,107,0,.6);--particle-shadow:rgba(255,191,105,.4);--glow1:rgba(255,107,0,.5);--glow2:rgba(255,191,105,.5);--nav-btn-bg:rgba(255,107,0,.1);--neon-line:rgba(255,107,0,.4);}
+body[data-theme="forest"]{--bg-base:#000500;--bg-from:#000d00;--bg-to:#001f00;--bg-mid:#001200;--accent1:#4caf50;--accent2:#8bc34a;--accent3:#cddc39;--modal-bg:#000d00;--stat-num:#4caf50;--play-btn:linear-gradient(45deg,#2e7d32,#8bc34a);--logo-grad:linear-gradient(90deg,#4caf50,#8bc34a,#cddc39);--particle-color:rgba(76,175,80,.5);--particle-shadow:rgba(139,195,74,.4);--glow1:rgba(76,175,80,.5);--glow2:rgba(139,195,74,.5);--nav-btn-bg:rgba(76,175,80,.1);--neon-line:rgba(76,175,80,.4);}
+body[data-theme="light"]{--bg-base:#c8dff0;--bg-from:#e8f4fd;--bg-to:#dce8f4;--bg-mid:#d0e4f0;--accent1:#0077b6;--accent2:#0096c7;--accent3:#00b4d8;--header-bg:rgba(200,223,240,.94);--card-bg:rgba(255,255,255,.45);--card-border:rgba(0,119,182,.22);--text-primary:#0d1b2a;--text-secondary:rgba(13,27,42,.62);--modal-bg:#e8f4fd;--stat-num:#0077b6;--play-btn:linear-gradient(45deg,#0077b6,#0096c7);--logo-grad:linear-gradient(90deg,#0077b6,#0096c7,#00b4d8);--particle-color:rgba(0,119,182,.35);--glow1:rgba(0,119,182,.35);--glow2:rgba(0,150,199,.3);--nav-btn-bg:rgba(0,119,182,.09);--neon-line:rgba(0,119,182,.3);}
+body[data-theme="professional"]{--bg-base:#05070f;--bg-from:#0a0e1a;--bg-to:#141b2d;--bg-mid:#0f1422;--accent1:#5e81f4;--accent2:#8b9af0;--accent3:#a8b4f7;--modal-bg:#0a0e1a;--stat-num:#5e81f4;--play-btn:linear-gradient(45deg,#3a5af0,#8b9af0);--logo-grad:linear-gradient(90deg,#5e81f4,#8b9af0,#a8b4f7);--particle-color:rgba(94,129,244,.4);--glow1:rgba(94,129,244,.4);--glow2:rgba(139,154,240,.4);--nav-btn-bg:rgba(94,129,244,.09);--neon-line:rgba(94,129,244,.4);}
+/* NEW THEMES */
+body[data-theme="neon"]{--bg-base:#000010;--bg-from:#020010;--bg-to:#100020;--bg-mid:#080018;--accent1:#ff00ff;--accent2:#00ffff;--accent3:#ffff00;--modal-bg:#020010;--stat-num:#ff00ff;--play-btn:linear-gradient(45deg,#ff00ff,#00ffff);--logo-grad:linear-gradient(90deg,#ff00ff,#00ffff,#ffff00);--particle-color:rgba(255,0,255,.6);--glow1:rgba(255,0,255,.6);--glow2:rgba(0,255,255,.6);--nav-btn-bg:rgba(255,0,255,.09);--neon-line:rgba(255,0,255,.5);}
+body[data-theme="blood"]{--bg-base:#040000;--bg-from:#0a0000;--bg-to:#200000;--bg-mid:#140000;--accent1:#cc0000;--accent2:#ff3333;--accent3:#ff8888;--modal-bg:#0a0000;--stat-num:#cc0000;--play-btn:linear-gradient(45deg,#8b0000,#cc0000);--logo-grad:linear-gradient(90deg,#8b0000,#cc0000,#ff3333);--particle-color:rgba(200,0,0,.7);--glow1:rgba(200,0,0,.6);--glow2:rgba(255,50,50,.5);--nav-btn-bg:rgba(200,0,0,.1);--neon-line:rgba(200,0,0,.5);}
+body[data-theme="galaxy"]{--bg-base:#000008;--bg-from:#02001a;--bg-to:#0a0030;--bg-mid:#050020;--accent1:#9b59b6;--accent2:#c39bd3;--accent3:#e8daef;--modal-bg:#02001a;--stat-num:#9b59b6;--play-btn:linear-gradient(45deg,#6c3483,#9b59b6);--logo-grad:linear-gradient(90deg,#9b59b6,#c39bd3,#e8daef);--particle-color:rgba(155,89,182,.6);--glow1:rgba(155,89,182,.5);--glow2:rgba(195,155,211,.5);--nav-btn-bg:rgba(155,89,182,.1);--neon-line:rgba(155,89,182,.4);}
+body[data-theme="toxic"]{--bg-base:#000500;--bg-from:#010800;--bg-to:#001500;--bg-mid:#001000;--accent1:#39ff14;--accent2:#7fff00;--accent3:#adff2f;--modal-bg:#010800;--stat-num:#39ff14;--play-btn:linear-gradient(45deg,#1a7a00,#39ff14);--logo-grad:linear-gradient(90deg,#39ff14,#7fff00,#adff2f);--particle-color:rgba(57,255,20,.6);--glow1:rgba(57,255,20,.6);--glow2:rgba(127,255,0,.5);--nav-btn-bg:rgba(57,255,20,.08);--neon-line:rgba(57,255,20,.45);}
+
+/* ══ BASE ══ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+    font-family:'Rajdhani','Segoe UI',sans-serif;
+    background-color:var(--bg-base);
+    background-image:linear-gradient(160deg,var(--bg-from) 0%,var(--bg-mid) 50%,var(--bg-to) 100%);
+    background-attachment:fixed; color:var(--text-primary);
+    overflow-x:hidden; user-select:none; min-height:100vh;
+    transition:background-color .5s,background-image .5s,color .4s;
+}
+/* FX overlays */
+body.fx-scanlines::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0px,rgba(0,0,0,.13) 1px,transparent 1px,transparent 3px);z-index:9000;pointer-events:none;}
+body.fx-crt::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.8) 100%);z-index:9001;pointer-events:none;}
+body.fx-vignette::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%);z-index:8999;pointer-events:none;}
+body.fx-glitch .hero h1{animation:heroGlow 4s ease-in-out infinite,glitchAnim 6s infinite;}
+@keyframes glitchAnim{0%,94%,100%{clip-path:none;transform:none;}95%{clip-path:polygon(0 30%,100% 30%,100% 50%,0 50%);transform:translateX(-3px);}96%{clip-path:polygon(0 60%,100% 60%,100% 75%,0 75%);transform:translateX(3px);}97%{clip-path:polygon(0 10%,100% 10%,100% 25%,0 25%);transform:translateX(-2px);}98%{clip-path:none;transform:none;}}
+
+/* ══ CANVASES ══ */
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+#fxCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:3;pointer-events:none;display:none;}
+.particle-layer{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden;}
+.bg-particle{position:absolute;border-radius:50%;}
+.star{background:var(--particle-color);box-shadow:0 0 5px var(--particle-shadow);animation:twinkle 3s infinite;}
+.lava-spark{background:radial-gradient(circle,var(--particle-color),transparent);animation:floatUp linear infinite;opacity:.6;}
+.bubble{background:var(--particle-color);animation:floatUp 4s ease-in infinite;opacity:.35;border:1px solid rgba(255,255,255,.25);}
+.petal{animation:fallingPetal 5s ease-in-out infinite;opacity:.55;border-radius:50% 0;background:var(--particle-color);}
+.matrix-char{color:var(--accent1);font-size:12px;font-family:monospace;animation:matrixFall linear infinite;position:absolute;opacity:.7;text-shadow:0 0 7px var(--accent1);}
+.leaf{background:var(--particle-color);border-radius:50% 0 50% 0;animation:leafFall 6s ease-in-out infinite;opacity:.45;}
+.pro-dot{width:2px!important;height:2px!important;background:var(--particle-color);animation:twinkle 4s infinite;}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(.8);opacity:0}10%{opacity:.6}90%{opacity:.35}100%{transform:translateY(-10vh) scale(1.4);opacity:0}}
+@keyframes fallingPetal{0%{transform:translateY(-20px) rotate(0deg) scale(1);opacity:0}15%{opacity:.7}85%{opacity:.4}100%{transform:translateY(110vh) rotate(720deg) scale(.5);opacity:0}}
+@keyframes matrixFall{0%{transform:translateY(-100%);opacity:0}10%{opacity:.9}90%{opacity:.4}100%{transform:translateY(110vh);opacity:0}}
+@keyframes leafFall{0%{transform:translateY(-30px) rotate(0deg) translateX(0)}25%{transform:translateY(25vh) rotate(90deg) translateX(25px)}50%{transform:translateY(50vh) rotate(180deg) translateX(-20px)}75%{transform:translateY(75vh) rotate(270deg) translateX(12px)}100%{transform:translateY(110vh) rotate(360deg) translateX(0)}}
+
+/* ══ LOADING ══ */
+.loading-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:#05050a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .7s;}
+.loading-screen.hidden{opacity:0;pointer-events:none;}
+.load-logo{font-size:5rem;animation:loadBounce 1.2s ease-in-out infinite;}
+@keyframes loadBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.1)}}
+.load-title{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;margin-top:1.2rem;background:var(--logo-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;}
+.load-bar-wrap{width:220px;height:3px;background:rgba(255,255,255,.07);border-radius:2px;margin-top:1.8rem;overflow:hidden;}
+.load-bar-fill{height:100%;background:var(--logo-grad);animation:loadFill 1.5s ease-in-out forwards;}
+@keyframes loadFill{0%{width:0%}100%{width:100%}}
+.load-tagline{font-size:.82rem;color:rgba(255,255,255,.25);margin-top:.9rem;letter-spacing:3px;text-transform:uppercase;}
+
+/* ══ INSTALL BANNER ══ */
+.install-banner{position:fixed;top:0;left:0;right:0;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;padding:.8rem 1.5rem;display:none;align-items:center;justify-content:space-between;z-index:8000;}
+.install-banner.show{display:flex;}
+.install-banner button{background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.35);padding:.4rem 1.2rem;border-radius:8px;font-weight:700;cursor:pointer;margin-left:.8rem;}
+
+/* ══ HEADER ══ */
+header{background:var(--header-bg);backdrop-filter:blur(18px) saturate(180%);padding:.85rem 2rem;position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--neon-line);box-shadow:0 0 40px rgba(0,0,0,.6),0 1px 0 var(--neon-line);}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto;gap:1rem;}
+.logo{font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:900;background:var(--logo-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:.6rem;filter:drop-shadow(0 0 10px var(--glow1));animation:logoGlow 3s ease-in-out infinite;white-space:nowrap;letter-spacing:2px;}
+@keyframes logoGlow{0%,100%{filter:drop-shadow(0 0 8px var(--glow1))}50%{filter:drop-shadow(0 0 22px var(--glow2))}}
+.nav-menu{display:flex;gap:.5rem;align-items:center;}
+.nav-item-wrap{display:flex;flex-direction:column;align-items:center;gap:.05rem;}
+.nav-icon-btn{width:40px;height:40px;background:var(--nav-btn-bg);border:1px solid var(--neon-line);color:var(--text-primary);border-radius:10px;cursor:pointer;transition:all .22s;display:flex;align-items:center;justify-content:center;}
+.nav-icon-btn:hover{background:var(--accent1);border-color:var(--accent1);transform:translateY(-2px);box-shadow:0 4px 16px var(--glow1);}
+.nav-icon-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nav-label{font-family:'Rajdhani',sans-serif;font-size:.58rem;font-weight:700;color:var(--accent1);letter-spacing:1px;text-transform:uppercase;opacity:.75;}
+.nav-text-btn{background:var(--nav-btn-bg);border:1px solid var(--neon-line);color:var(--text-primary);padding:.5rem 1.2rem;border-radius:8px;cursor:pointer;transition:all .22s;font-weight:700;font-size:.88rem;font-family:'Rajdhani',sans-serif;letter-spacing:1px;}
+.nav-text-btn:hover{background:var(--accent1);border-color:var(--accent1);transform:translateY(-2px);box-shadow:0 4px 16px var(--glow1);}
+
+/* ══ HERO ══ */
+.hero{text-align:center;padding:5rem 2rem 3rem;position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.04);border:1px solid var(--neon-line);padding:.38rem 1.2rem;border-radius:20px;font-size:.78rem;font-family:'Rajdhani',sans-serif;color:var(--accent3);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;box-shadow:0 0 10px var(--glow2);}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:3.5rem;font-weight:900;margin-bottom:1rem;letter-spacing:3px;text-transform:uppercase;line-height:1.1;background:var(--logo-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px var(--glow1));animation:heroGlow 4s ease-in-out infinite;}
+@keyframes heroGlow{0%,100%{filter:drop-shadow(0 0 18px var(--glow1))}50%{filter:drop-shadow(0 0 40px var(--glow2))}}
+.hero p{font-size:1.15rem;color:var(--text-secondary);margin-bottom:2rem;letter-spacing:1px;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;}
+.hero-cta{display:inline-flex;align-items:center;gap:.6rem;background:var(--play-btn);color:#fff;padding:.85rem 2.2rem;border-radius:8px;font-size:.95rem;font-weight:700;font-family:'Rajdhani',sans-serif;cursor:pointer;border:none;box-shadow:0 5px 22px var(--glow1);transition:all .3s;text-transform:uppercase;letter-spacing:2px;}
+.hero-cta:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 9px 32px var(--glow1);}
+.hero-cta-outline{display:inline-flex;align-items:center;gap:.6rem;background:transparent;color:var(--text-primary);border:2px solid var(--neon-line);padding:.8rem 1.8rem;border-radius:8px;font-size:.95rem;font-weight:700;font-family:'Rajdhani',sans-serif;cursor:pointer;text-transform:uppercase;letter-spacing:2px;transition:all .3s;}
+.hero-cta-outline:hover{background:var(--nav-btn-bg);border-color:var(--accent1);transform:translateY(-3px);}
+.app-stats{display:flex;justify-content:center;gap:1.4rem;flex-wrap:wrap;}
+.stat-card{background:var(--card-bg);backdrop-filter:blur(12px);padding:1.3rem 2rem;border-radius:14px;border:1px solid var(--card-border);transition:all .3s;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--logo-grad);opacity:.5;}
+.stat-card:hover{transform:translateY(-5px);border-color:var(--accent1);box-shadow:0 8px 30px var(--glow1);}
+.stat-icon{font-size:1.3rem;margin-bottom:.3rem;}
+.stat-number{font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:700;color:var(--stat-num);text-shadow:0 0 14px var(--glow1);}
+.stat-label{font-size:.82rem;color:var(--text-secondary);margin-top:.3rem;letter-spacing:1px;}
+
+/* ══ SECTION HEADER ══ */
+.section-header{max-width:1400px;margin:2rem auto 0;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;}
+.section-title{font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:700;color:var(--text-primary);letter-spacing:2px;display:flex;align-items:center;gap:.7rem;}
+.section-title::after{content:'';display:block;width:50px;height:2px;background:var(--logo-grad);border-radius:2px;margin-left:.5rem;}
+.section-sub{color:var(--text-secondary);font-size:.88rem;letter-spacing:1px;}
+
+/* ══ GAMES GRID ══ */
+.games-container{max-width:1400px;margin:1.5rem auto;padding:0 2rem 4rem;position:relative;z-index:2;}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.6rem;margin-top:2rem;}
+.game-card{background:var(--card-bg);backdrop-filter:blur(14px);border-radius:20px;overflow:hidden;transition:all .4s cubic-bezier(.175,.885,.32,1.275);cursor:pointer;border:1px solid var(--card-border);position:relative;box-shadow:0 4px 24px rgba(0,0,0,0.4);}
+.game-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,transparent 50%);border-radius:20px;z-index:1;pointer-events:none;}
+.game-card::after{content:'';position:absolute;inset:-1px;border-radius:21px;background:linear-gradient(135deg,var(--accent1),transparent 40%,transparent 60%,var(--accent2));opacity:0;transition:opacity .4s;z-index:0;pointer-events:none;}
+.game-card:hover{transform:translateY(-10px) scale(1.025);box-shadow:0 24px 60px var(--glow1),0 0 0 1px var(--accent1),inset 0 1px 0 rgba(255,255,255,0.1);}
+.game-card:hover::after{opacity:0.6;}
+.game-image{width:100%;height:185px;display:flex;align-items:center;justify-content:center;font-size:4.2rem;position:relative;overflow:hidden;border-radius:20px 20px 0 0;}
+.game-svg-art{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;}
+.game-svg-art svg{width:100%;height:100%;display:block;}
+.game-card-glow{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top,rgba(0,0,0,0.5),transparent);pointer-events:none;}
+.game-image-shine{position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.17),transparent);animation:shine 3.5s infinite;}
+@keyframes shine{0%{left:-100%}60%,100%{left:150%}}
+.game-badge{position:absolute;top:.7rem;right:.7rem;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);color:#fff;padding:.22rem .65rem;border-radius:20px;font-size:.7rem;font-weight:700;font-family:'Orbitron',sans-serif;letter-spacing:1px;z-index:2;border:1px solid rgba(255,255,255,0.15);}
+.game-info{padding:1.2rem 1.3rem 1.3rem;position:relative;z-index:2;background:linear-gradient(to bottom,rgba(0,0,0,0.2),transparent);display:flex;flex-direction:column;min-height:120px;}
+.game-title{font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--text-primary);}
+.game-description{color:var(--text-secondary);margin-bottom:1.1rem;font-size:.9rem;line-height:1.5;flex:1;}
+.game-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;}
+.play-btn{background:var(--play-btn);color:#fff;padding:.5rem 1.3rem;border:none;border-radius:7px;font-weight:700;cursor:pointer;transition:all .25s;font-size:.88rem;font-family:'Rajdhani',sans-serif;letter-spacing:1px;box-shadow:0 3px 12px var(--glow1);text-transform:uppercase;}
+.play-btn:hover{transform:scale(1.08);box-shadow:0 6px 20px var(--glow1);}
+.age-rating{background:rgba(255,255,255,.06);border:1px solid var(--card-border);padding:.25rem .65rem;border-radius:6px;font-size:.75rem;font-weight:700;font-family:'Orbitron',sans-serif;color:var(--text-secondary);}
+
+/* ══ PANELS ══ */
+.panel-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.84);z-index:4000;backdrop-filter:blur(8px);justify-content:center;align-items:center;padding:1rem;}
+.panel-overlay.open{display:flex;}
+.panel-box{background:var(--modal-bg);border:1px solid var(--neon-line);border-radius:20px;padding:1.8rem;max-width:640px;width:90%;max-height:85vh;overflow-y:auto;box-shadow:0 0 60px var(--glow1),0 30px 80px rgba(0,0,0,.6);position:relative;scrollbar-width:thin;scrollbar-color:var(--accent1) transparent;}
+.panel-box::-webkit-scrollbar{width:4px;}
+.panel-box::-webkit-scrollbar-thumb{background:var(--accent1);border-radius:2px;}
+.panel-box h2{font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:700;background:var(--logo-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.4rem;}
+.panel-box p{color:var(--text-secondary);font-size:.88rem;margin-bottom:1.6rem;letter-spacing:.4px;}
+.panel-close-btn{position:absolute;top:.9rem;right:.9rem;background:rgba(255,255,255,.05);border:1px solid var(--card-border);color:var(--text-primary);font-size:1.3rem;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:7px;transition:all .25s;line-height:1;}
+.panel-close-btn:hover{background:var(--accent1);border-color:var(--accent1);transform:rotate(90deg);}
+.panel-section-label{font-family:'Rajdhani',sans-serif;font-size:.72rem;font-weight:700;color:var(--accent3);letter-spacing:3px;margin-bottom:.8rem;text-transform:uppercase;border-bottom:1px solid var(--card-border);padding-bottom:.5rem;}
+
+/* THEME/BG/FX GRIDS */
+.theme-grid,.bg-grid,.fx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1.4rem;}
+.theme-btn,.bg-btn,.fx-btn{border:1px solid var(--card-border);border-radius:11px;padding:.65rem .45rem;cursor:pointer;transition:all .22s;display:flex;flex-direction:column;align-items:center;gap:.35rem;background:var(--card-bg);color:var(--text-primary);font-size:.78rem;font-weight:600;font-family:'Rajdhani',sans-serif;text-align:center;}
+.theme-btn:hover,.bg-btn:hover,.fx-btn:hover{transform:translateY(-3px);border-color:var(--accent1);box-shadow:0 5px 16px var(--glow1);}
+.theme-btn.active,.bg-btn.active,.fx-btn.active{border-color:var(--accent1);box-shadow:0 0 14px var(--glow1);}
+.fx-btn.toggled{border-color:var(--accent3);box-shadow:0 0 14px var(--glow2);}
+.theme-preview{width:100%;height:30px;border-radius:6px;position:relative;overflow:hidden;}
+.theme-preview::after{content:'';position:absolute;width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.88);top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 5px rgba(255,255,255,.5);}
+.btn-icon{font-size:1.5rem;}
+.btn-name{font-size:.72rem;letter-spacing:1px;color:var(--text-secondary);}
+
+/* STAT ROWS */
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:.82rem 1rem;background:var(--card-bg);border-radius:10px;margin-bottom:.55rem;border:1px solid var(--card-border);transition:all .2s;}
+.stat-row:hover{border-color:var(--accent1);}
+.stat-row-label{color:var(--text-secondary);font-size:.92rem;display:flex;align-items:center;gap:.5rem;font-family:'Rajdhani',sans-serif;}
+.stat-row-val{font-family:'Orbitron',sans-serif;color:var(--stat-num);font-size:1.05rem;font-weight:700;}
+.stats-divider{height:1px;background:var(--card-border);margin:.75rem 0;}
+
+/* ══ GAME MODAL ══ */
+.game-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.97);z-index:2000;justify-content:center;align-items:center;padding:1rem;}
+.game-modal.active{display:flex;}
+.modal-content{background:#05050a;border-radius:18px;padding:1.6rem;max-width:900px;width:100%;max-height:95vh;overflow-y:auto;border:1px solid var(--neon-line);box-shadow:0 0 60px var(--glow1);scrollbar-width:thin;scrollbar-color:var(--accent1) transparent;}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.modal-title{font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text-primary);}
+.close-modal{font-size:1.7rem;cursor:pointer;color:var(--accent1);background:rgba(255,255,255,.05);border:1px solid var(--card-border);width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:all .3s;}
+.close-modal:hover{background:var(--accent1);color:#fff;transform:rotate(90deg);}
+.game-canvas{width:100%;height:500px;background:#000;border-radius:12px;touch-action:none;border:1px solid rgba(255,255,255,0.08);}
+.game-controls{display:flex;justify-content:center;gap:.7rem;margin-top:1.1rem;flex-wrap:wrap;}
+.control-btn{background:var(--nav-btn-bg);border:1px solid var(--neon-line);color:var(--text-primary);padding:.65rem 1.3rem;border-radius:8px;cursor:pointer;font-weight:700;transition:all .22s;font-size:.88rem;font-family:'Rajdhani',sans-serif;letter-spacing:1px;display:flex;align-items:center;gap:.4rem;}
+.control-btn:hover{background:var(--accent1);border-color:var(--accent1);transform:translateY(-2px);box-shadow:0 4px 13px var(--glow1);}
+#gameInstructions{margin-top:1rem;color:var(--text-secondary);text-align:center;font-size:.92rem;line-height:1.6;font-family:'Rajdhani',sans-serif;}
+
+/* TOUCH/SCORE/FAB */
+.touch-controls{display:none;position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);gap:.8rem;z-index:1500;}
+.touch-controls.active{display:flex;}
+.touch-btn{width:58px;height:58px;background:rgba(0,0,0,.72);border:2px solid var(--accent1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;touch-action:none;backdrop-filter:blur(5px);}
+.touch-btn:active{background:var(--accent1);transform:scale(.9);}
+.score-display{position:fixed;top:5.5rem;right:1.4rem;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);padding:.95rem 1.6rem;border-radius:13px;border:1px solid var(--accent1);display:none;z-index:1500;box-shadow:0 0 18px var(--glow1);}
+.score-display.active{display:block;}
+.score-label{font-family:'Rajdhani',sans-serif;font-size:.75rem;color:var(--text-secondary);margin-bottom:.2rem;letter-spacing:2px;text-transform:uppercase;}
+.score-number{font-family:'Orbitron',sans-serif;font-size:2.2rem;color:var(--accent1);font-weight:700;text-shadow:0 0 16px var(--glow1);line-height:1;}
+.highscore{font-size:.82rem;color:var(--text-secondary);margin-top:.65rem;padding-top:.65rem;border-top:1px solid var(--card-border);font-family:'Rajdhani',sans-serif;}
+.highscore-number{color:var(--accent2);font-weight:700;font-size:1rem;font-family:'Orbitron',sans-serif;}
+.fab-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:1500;}
+.fab{width:44px;height:44px;background:linear-gradient(45deg,var(--accent1),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px var(--glow1);transition:all .3s;border:none;}
+.fab:hover{transform:scale(1.12) translateY(-2px);box-shadow:0 7px 26px var(--glow2);}
+.fab svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* FOOTER */
+footer{text-align:center;padding:2.5rem 2rem;background:rgba(0,0,0,.45);margin-top:4rem;border-top:1px solid var(--neon-line);position:relative;z-index:2;}
+footer p{color:var(--text-secondary);margin-bottom:.3rem;font-family:'Rajdhani',sans-serif;}
+footer p:first-child{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:.5rem;}
+
+/* RESPONSIVE */
+@media(max-width:768px){.hero h1{font-size:2rem;}.logo{font-size:1rem;letter-spacing:1px;}.nav-text-btn{display:none;}.games-grid{grid-template-columns:1fr;}.game-canvas{height:350px;}.score-display{right:.7rem;padding:.75rem 1.1rem;}.theme-grid,.bg-grid,.fx-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:480px){.theme-grid,.bg-grid,.fx-grid{grid-template-columns:repeat(2,1fr);}.app-stats{gap:.9rem;}.stat-card{padding:1.1rem 1.4rem;}}
+    
+/* DIFFICULTY SELECTOR */
+.diff-row{display:flex;gap:.5rem;justify-content:center;padding:.6rem 1rem .4rem;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.06);}
+.diff-btn{flex:1;max-width:100px;padding:.38rem .2rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(255,255,255,.55);cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:1px;transition:all .2s;text-transform:uppercase;}
+.diff-btn.easy{border-color:rgba(0,230,118,.3);}.diff-btn.easy.active,.diff-btn.easy:hover{background:rgba(0,230,118,.15);border-color:#00e676;color:#00e676;}
+.diff-btn.medium{border-color:rgba(255,215,0,.3);}.diff-btn.medium.active,.diff-btn.medium:hover{background:rgba(255,215,0,.12);border-color:#ffd700;color:#ffd700;}
+.diff-btn.hard{border-color:rgba(255,65,108,.3);}.diff-btn.hard.active,.diff-btn.hard:hover{background:rgba(255,65,108,.12);border-color:#ff416c;color:#ff416c;}
+.diff-lbl{font-family:'Rajdhani',sans-serif;font-size:.65rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase;align-self:center;margin-right:.25rem;}
+
+</style>
+</head>
+<body data-theme="space">
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="load-logo">🎮</div>
+    <div class="load-title">ANURAG GAMING ZONE</div>
+    <div class="load-bar-wrap"><div class="load-bar-fill"></div></div>
+    <div class="load-tagline">Level Up. Play Hard.</div>
+</div>
+
+<div class="install-banner" id="installBanner">
+    <div><strong>📱 Install ANURAG GAMING ZONE</strong><p style="font-size:.8rem;margin-top:.15rem;opacity:.88">Play offline anytime!</p></div>
+    <div><button id="installBtn">Install</button><button id="dismissBtn" style="background:transparent;border-color:rgba(255,255,255,.3)">Later</button></div>
+</div>
+
+<canvas id="bgCanvas"></canvas>
+<div id="particleLayer" class="particle-layer"></div>
+<canvas id="fxCanvas"></canvas>
+
+<header>
+    <nav>
+        <div class="logo"><span>🎮</span><span>ANURAG GAMING</span></div>
+        <div class="nav-menu">
+            <button class="nav-text-btn" onclick="scrollToGames()">▶ Play</button>
+            <div class="nav-item-wrap">
+                <button class="nav-icon-btn" onclick="showStatsPanel()" title="Stats">
+                    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </button><span class="nav-label">Stats</span>
+            </div>
+            <div class="nav-item-wrap">
+                <button class="nav-icon-btn" id="soundToggle" title="Sound">
+                    <svg id="soundIconOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <svg id="soundIconOff" viewBox="0 0 24 24" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button><span class="nav-label">Sound</span>
+            </div>
+            <div class="nav-item-wrap">
+                <button class="nav-icon-btn" onclick="showThemePanel()" title="Theme">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </button><span class="nav-label">Theme</span>
+            </div>
+            <div class="nav-item-wrap">
+                <button class="nav-icon-btn" onclick="showBgPanel()" title="Background">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </button><span class="nav-label">BG</span>
+            </div>
+            <div class="nav-item-wrap">
+                <button class="nav-icon-btn" onclick="showFxPanel()" title="Effects">
+                    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </button><span class="nav-label">FX</span>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- THEME PANEL -->
+<div class="panel-overlay" id="themeOverlay" onclick="if(event.target===this)hideThemePanel()">
+    <div class="panel-box">
+        <button class="panel-close-btn" onclick="hideThemePanel()">×</button>
+        <h2>🎨 Themes</h2>
+        <p>Choose your color theme</p>
+        <div class="panel-section-label">⚫ Dark Themes</div>
+        <div class="theme-grid" id="darkThemeGrid"></div>
+        <div class="panel-section-label">✨ Special Themes</div>
+        <div class="theme-grid" id="lightThemeGrid"></div>
+    </div>
+</div>
+
+<!-- BG PANEL -->
+<div class="panel-overlay" id="bgOverlay" onclick="if(event.target===this)hideBgPanel()">
+    <div class="panel-box">
+        <button class="panel-close-btn" onclick="hideBgPanel()">×</button>
+        <h2>🖼 Backgrounds</h2>
+        <p>Pick your animated background style</p>
+        <div class="panel-section-label">Background Styles</div>
+        <div class="bg-grid" id="bgGrid"></div>
+    </div>
+</div>
+
+<!-- FX PANEL -->
+<div class="panel-overlay" id="fxOverlay" onclick="if(event.target===this)hideFxPanel()">
+    <div class="panel-box">
+        <button class="panel-close-btn" onclick="hideFxPanel()">×</button>
+        <h2>⚡ Effects</h2>
+        <p>Stack multiple visual effects (multi-select)</p>
+        <div class="panel-section-label">Screen Overlays</div>
+        <div class="fx-grid" id="fxGrid"></div>
+    </div>
+</div>
+
+<!-- STATS PANEL -->
+<div class="panel-overlay" id="statsOverlay" onclick="if(event.target===this)hideStatsPanel()">
+    <div class="panel-box">
+        <button class="panel-close-btn" onclick="hideStatsPanel()">×</button>
+        <h2>📊 My Stats</h2>
+        <p>Your gaming history</p>
+        <div id="statsContent"></div>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">⚡ Premium Gaming Zone ⚡</div>
+    <h1>ANURAG<br>GAMING ZONE</h1>
+    <p>4 Epic Games &nbsp;•&nbsp; Real Pinball Physics &nbsp;•&nbsp; Offline Ready</p>
+    <div class="hero-btns">
+        <button class="hero-cta" onclick="scrollToGames()">▶ Play Now</button>
+        <button class="hero-cta-outline" onclick="showStatsPanel()">📊 My Stats</button>
+    </div>
+    <div class="app-stats">
+        <div class="stat-card"><div class="stat-icon">🎮</div><div class="stat-number" id="totalGamesCount">4</div><div class="stat-label">Epic Games</div></div>
+        <div class="stat-card"><div class="stat-icon">🕹️</div><div class="stat-number" id="totalPlays">0</div><div class="stat-label">Plays</div></div>
+        <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-number" id="highScore">0</div><div class="stat-label">High Score</div></div>
+    </div>
+</section>
+
+<!-- GAMES -->
+<div class="section-header" id="games">
+    <div class="section-title">🎮 Featured Games</div>
+    <div class="section-sub">Bubble Pop • Pixel Racer • Ninja Runner • Pinball</div>
+</div>
+<div class="games-container">
+    <div class="games-grid" id="gamesGrid"></div>
+</div>
+
+<!-- GAME MODAL -->
+<div class="game-modal" id="gameModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalTitle">Game Title</h2>
+            <button class="close-modal" id="closeModal">×</button>
+        </div>
+        <div class="diff-row">
+            <span class="diff-lbl">LEVEL</span>
+            <button class="diff-btn easy active" onclick="setDiff('easy')">🟢 Easy</button>
+            <button class="diff-btn medium" onclick="setDiff('medium')">🟡 Medium</button>
+            <button class="diff-btn hard" onclick="setDiff('hard')">🔴 Hard</button>
+        </div>
+        <canvas class="game-canvas" id="gameCanvas"></canvas>
+        <div class="game-controls">
+            <button class="control-btn" id="startBtn">▶ Start</button>
+            <button class="control-btn" id="pauseBtn">⏸ Pause</button>
+            <button class="control-btn" id="resetBtn">↺ Reset</button>
+            <button class="control-btn" id="fullscreenBtn">⛶ Full</button>
+        </div>
+        <div id="gameInstructions"></div>
+    </div>
+</div>
+
+<div class="touch-controls" id="touchControls">
+    <div class="touch-btn" data-key="left">⬅</div>
+    <div class="touch-btn" data-key="up">⬆</div>
+    <div class="touch-btn" data-key="down">⬇</div>
+    <div class="touch-btn" data-key="right">➡</div>
+</div>
+
+<div class="score-display" id="scoreDisplay">
+    <div class="score-label">Score</div>
+    <div class="score-number" id="currentScore">0</div>
+    <div class="highscore">BEST: <span class="highscore-number" id="bestScore">0</span></div>
+</div>
+
+<div class="fab-container">
+    <button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Top">
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+</div>
+
+<footer>
+    <p>🎮 ANURAG GAMING ZONE</p>
+    <p>© 2025 All Rights Reserved</p>
+    <p>Premium Gaming • Offline Mode • Real Pinball Physics</p>
+</footer>
+
+<script src="multiplayer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

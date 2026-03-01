@@ -1,0 +1,33 @@
+{
+  "name": "ANURAG GAMING ZONE",
+  "short_name": "ANURAG GAMING",
+  "description": "Premium gaming app with 3 amazing games and engaging sound effects",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%23667eea'/><text x='96' y='140' font-size='120' text-anchor='middle' fill='%23fff'>🎮</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%23667eea'/><text x='256' y='380' font-size='320' text-anchor='middle' fill='%23fff'>🎮</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect width='540' height='720' fill='%23667eea'/><text x='270' y='360' font-size='200' text-anchor='middle' fill='%23fff'>🎮</text><text x='270' y='500' font-size='35' text-anchor='middle' fill='%23ffffff'>ANURAG GAMING ZONE</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml"
+    }
+  ],
+  "prefer_related_applications": false
+}
